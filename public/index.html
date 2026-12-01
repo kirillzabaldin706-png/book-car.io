@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book-Car Secure</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <header class="top">
+    <strong>Book-Car Secure</strong>
+    <span id="status">API через сервер · ключей в браузере нет</span>
+  </header>
+  <main class="wrap">
+    <h1>Каталог</h1>
+    <p class="muted">Данные с <code>/api/catalog</code>. Секреты Firebase/БД только на сервере.</p>
+    <div class="row">
+      <button type="button" id="btn-csrf">1. Получить CSRF</button>
+      <button type="button" id="btn-brands">2. Загрузить марки</button>
+    </div>
+    <pre id="out" class="code">—</pre>
+    <h2>Регистрация (сервер + bcrypt + CSRF)</h2>
+    <form id="reg" class="form">
+      <input name="name" placeholder="Имя" maxlength="80" required />
+      <input name="email" type="email" placeholder="Email" maxlength="120" required />
+      <input name="password" type="password" placeholder="Пароль ≥8" minlength="8" required />
+      <button type="submit">Зарегистрировать</button>
+    </form>
+  </main>
+  <script src="/js/app.js"></script>
+</body>
+</html>

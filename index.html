@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book-Car · AutoManual + Firebase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="top">
+    <div class="brand"><span class="logo">BC</span> Book-Car</div>
+    <div class="status" id="status">Подключение к Firebase…</div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="pill">Firebase · book-car-c97b1</div>
+        <h1>Каталог машин<br /><span class="red">на твоей БД</span></h1>
+        <p class="lead">
+          Подключены <b>Firestore</b> (марки и модели) и <b>Realtime Database</b>.
+          Данные читаются из проекта Book-Car.
+        </p>
+        <div class="actions">
+          <button class="btn primary" id="btn-load" type="button">Загрузить из Firestore</button>
+          <button class="btn ghost" id="btn-seed" type="button">Заполнить БД (seed)</button>
+        </div>
+        <p class="hint" id="hint">Сначала в Firebase Console включи Firestore и выставь правила (см. README).</p>
+      </div>
+      <div class="hero-art">
+        <img src="assets/hero.jpg" alt="Авто" />
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Марки из Firestore</h2>
+      <div id="brands" class="grid">Жмите «Загрузить из Firestore»</div>
+    </section>
+
+    <section class="panel">
+      <h2>Модели выбранной марки</h2>
+      <div id="models" class="grid muted">Выберите марку</div>
+    </section>
+
+    <section class="panel">
+      <h2>Realtime Database — ping</h2>
+      <button class="btn ghost" id="btn-ping" type="button">Записать ping в RTDB</button>
+      <pre id="rtdb-out" class="code">—</pre>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Project ID: book-car-c97b1 · не выкладывай service account JSON в клиент
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
